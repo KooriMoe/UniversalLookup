@@ -1,0 +1,44 @@
+{
+  "tab.crops": "Crops",
+  "tab.machines": "Machines",
+  "tab.items": "Item Lookup",
+  "view": "Show location",
+
+  "ignore": "Ignore",
+  "ignore.undo": "Stop ignoring",
+  "ignore.show": "Show ignored ({{count}})",
+  "ignore.all": "Everything here is ignored.",
+
+  "date.ready": "Ready now",
+  "date.today": "Today",
+  "date.tomorrow": "Tomorrow - {{date}}",
+  "date.in-days": "In {{days}} days - {{date}}",
+  "crops.needs-water": "needs water",
+  "crops.dies-first": "dies before harvest",
+  "crops.empty": "No crops planted.",
+
+  "machines.empty": "No machines running.",
+
+  "items.empty-query": "Type an item name.",
+  "items.no-results": "No \"{{query}}\" in storage.",
+
+  "container.inventory": "Inventory",
+  "container.fridge": "Fridge",
+  "container.shipping-bin": "Shipping Bin",
+
+  "location.island": "Ginger Island",
+  "location.island-farm": "Ginger Island Farm",
+  "location.island-farmhouse": "Ginger Island Farmhouse",
+
+  "config.toggle-key": "Open lookup menu",
+  "config.show-harvest-icon": "Show harvest icon",
+  "config.show-machine-icon": "Show machine icon",
+  "config.show-building-bubbles": "Show bubbles above buildings",
+  "config.bubbles": "Building bubbles",
+  "config.bubbles.barns": "Barns",
+  "config.bubbles.coops": "Coops",
+  "config.bubbles.sheds": "Sheds",
+  "config.bubbles.greenhouses": "Greenhouses",
+  "config.bubbles.homes": "Homes",
+  "config.bubbles.other": "Other buildings"
+}

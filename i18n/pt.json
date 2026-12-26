@@ -1,0 +1,44 @@
+{
+  "tab.crops": "Plantações",
+  "tab.machines": "Máquinas",
+  "tab.items": "Buscar itens",
+  "view": "Mostrar local",
+
+  "ignore": "Ignorar",
+  "ignore.undo": "Deixar de ignorar",
+  "ignore.show": "Mostrar ignorados ({{count}})",
+  "ignore.all": "Tudo aqui está ignorado.",
+
+  "date.ready": "Prontas agora",
+  "date.today": "Hoje",
+  "date.tomorrow": "Amanhã - {{date}}",
+  "date.in-days": "Em {{days}} dias - {{date}}",
+  "crops.needs-water": "precisa de água",
+  "crops.dies-first": "morre antes da colheita",
+  "crops.empty": "Nenhuma plantação.",
+
+  "machines.empty": "Nenhuma máquina em uso.",
+
+  "items.empty-query": "Digite o nome de um item.",
+  "items.no-results": "Nenhum \"{{query}}\" guardado.",
+
+  "container.inventory": "Inventário",
+  "container.fridge": "Geladeira",
+  "container.shipping-bin": "Caixa de remessa",
+
+  "location.island": "Ilha Gengibre",
+  "location.island-farm": "Fazenda da Ilha Gengibre",
+  "location.island-farmhouse": "Casa da Ilha Gengibre",
+
+  "config.toggle-key": "Abrir menu de busca",
+  "config.show-harvest-icon": "Mostrar ícone de colheita",
+  "config.show-machine-icon": "Mostrar ícone de máquinas",
+  "config.show-building-bubbles": "Mostrar balões acima das construções",
+  "config.bubbles": "Balões das construções",
+  "config.bubbles.barns": "Celeiros",
+  "config.bubbles.coops": "Galinheiros",
+  "config.bubbles.sheds": "Galpões",
+  "config.bubbles.greenhouses": "Estufas",
+  "config.bubbles.homes": "Casas",
+  "config.bubbles.other": "Outras construções"
+}

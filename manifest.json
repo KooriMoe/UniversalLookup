@@ -1,0 +1,12 @@
+{
+  "Name": "Universal Lookup",
+  "Author": "koori",
+  "Version": "1.0.0",
+  "Description": "Shows when and where your crops mature, and finds which container an item is stored in.",
+  "UniqueID": "koori.UniversalLookup",
+  "EntryDll": "UniversalLookup.dll",
+  "MinimumApiVersion": "4.0.0",
+  "UpdateKeys": [
+	"GitHub:KooriMoe/UniversalLookup"
+  ]
+}

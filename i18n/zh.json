@@ -1,0 +1,44 @@
+{
+  "tab.crops": "作物",
+  "tab.machines": "机器",
+  "tab.items": "物品查询",
+  "view": "查看位置",
+
+  "ignore": "忽略",
+  "ignore.undo": "取消忽略",
+  "ignore.show": "显示已忽略 ({{count}})",
+  "ignore.all": "全部已忽略。",
+
+  "date.ready": "现在可收获",
+  "date.today": "今天",
+  "date.tomorrow": "明天 - {{date}}",
+  "date.in-days": "{{days}}天后 - {{date}}",
+  "crops.needs-water": "需要浇水",
+  "crops.dies-first": "收获前会枯死",
+  "crops.empty": "没有种植作物。",
+
+  "machines.empty": "没有运行中的机器。",
+
+  "items.empty-query": "输入物品名称。",
+  "items.no-results": "没有找到“{{query}}”。",
+
+  "container.inventory": "背包",
+  "container.fridge": "冰箱",
+  "container.shipping-bin": "出货箱",
+
+  "location.island": "姜岛",
+  "location.island-farm": "姜岛农场",
+  "location.island-farmhouse": "姜岛农舍",
+
+  "config.toggle-key": "打开查询菜单",
+  "config.show-harvest-icon": "显示收获图标",
+  "config.show-machine-icon": "显示机器图标",
+  "config.show-building-bubbles": "在建筑上方显示气泡",
+  "config.bubbles": "建筑气泡",
+  "config.bubbles.barns": "畜棚",
+  "config.bubbles.coops": "鸡舍",
+  "config.bubbles.sheds": "小屋",
+  "config.bubbles.greenhouses": "温室",
+  "config.bubbles.homes": "住宅",
+  "config.bubbles.other": "其他建筑"
+}

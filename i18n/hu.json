@@ -1,0 +1,44 @@
+{
+  "tab.crops": "Termények",
+  "tab.machines": "Gépek",
+  "tab.items": "Tárgykereső",
+  "view": "Hely mutatása",
+
+  "ignore": "Mellőzés",
+  "ignore.undo": "Mellőzés megszüntetése",
+  "ignore.show": "Mellőzöttek megjelenítése ({{count}})",
+  "ignore.all": "Itt minden mellőzve van.",
+
+  "date.ready": "Most szüretelhető",
+  "date.today": "Ma",
+  "date.tomorrow": "Holnap - {{date}}",
+  "date.in-days": "{{days}} nap múlva - {{date}}",
+  "crops.needs-water": "öntözni kell",
+  "crops.dies-first": "szüret előtt elpusztul",
+  "crops.empty": "Nincs elültetett termény.",
+
+  "machines.empty": "Egy gép sem működik.",
+
+  "items.empty-query": "Írd be egy tárgy nevét.",
+  "items.no-results": "Nincs \"{{query}}\" a tárolókban.",
+
+  "container.inventory": "Hátizsák",
+  "container.fridge": "Hűtő",
+  "container.shipping-bin": "Szállítóláda",
+
+  "location.island": "Gyömbér-sziget",
+  "location.island-farm": "Gyömbér-szigeti farm",
+  "location.island-farmhouse": "Gyömbér-szigeti farmház",
+
+  "config.toggle-key": "Kereső menü megnyitása",
+  "config.show-harvest-icon": "Szüret ikon megjelenítése",
+  "config.show-machine-icon": "Gép ikon megjelenítése",
+  "config.show-building-bubbles": "Buborékok megjelenítése az épületek felett",
+  "config.bubbles": "Épületbuborékok",
+  "config.bubbles.barns": "Istállók",
+  "config.bubbles.coops": "Tyúkólak",
+  "config.bubbles.sheds": "Fészerek",
+  "config.bubbles.greenhouses": "Üvegházak",
+  "config.bubbles.homes": "Lakóházak",
+  "config.bubbles.other": "Egyéb épületek"
+}

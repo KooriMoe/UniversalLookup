@@ -1,0 +1,44 @@
+{
+  "tab.crops": "Cultures",
+  "tab.machines": "Machines",
+  "tab.items": "Recherche d'objets",
+  "view": "Montrer l'emplacement",
+
+  "ignore": "Ignorer",
+  "ignore.undo": "Ne plus ignorer",
+  "ignore.show": "Afficher les ignorés ({{count}})",
+  "ignore.all": "Tout est ignoré ici.",
+
+  "date.ready": "Prêtes maintenant",
+  "date.today": "Aujourd'hui",
+  "date.tomorrow": "Demain - {{date}}",
+  "date.in-days": "Dans {{days}} jours - {{date}}",
+  "crops.needs-water": "à arroser",
+  "crops.dies-first": "meurt avant la récolte",
+  "crops.empty": "Aucune culture plantée.",
+
+  "machines.empty": "Aucune machine en marche.",
+
+  "items.empty-query": "Saisissez un nom d'objet.",
+  "items.no-results": "Aucun \"{{query}}\" en stock.",
+
+  "container.inventory": "Inventaire",
+  "container.fridge": "Réfrigérateur",
+  "container.shipping-bin": "Bac d'expédition",
+
+  "location.island": "Île Gingembre",
+  "location.island-farm": "Ferme de l'Île Gingembre",
+  "location.island-farmhouse": "Maison de l'Île Gingembre",
+
+  "config.toggle-key": "Ouvrir le menu de recherche",
+  "config.show-harvest-icon": "Afficher l'icône de récolte",
+  "config.show-machine-icon": "Afficher l'icône des machines",
+  "config.show-building-bubbles": "Afficher les bulles au-dessus des bâtiments",
+  "config.bubbles": "Bulles des bâtiments",
+  "config.bubbles.barns": "Granges",
+  "config.bubbles.coops": "Poulaillers",
+  "config.bubbles.sheds": "Cabanons",
+  "config.bubbles.greenhouses": "Serres",
+  "config.bubbles.homes": "Maisons",
+  "config.bubbles.other": "Autres bâtiments"
+}

@@ -1,0 +1,44 @@
+{
+  "tab.crops": "Feldfrüchte",
+  "tab.machines": "Maschinen",
+  "tab.items": "Gegenstandssuche",
+  "view": "Ort zeigen",
+
+  "ignore": "Ignorieren",
+  "ignore.undo": "Nicht mehr ignorieren",
+  "ignore.show": "Ignorierte anzeigen ({{count}})",
+  "ignore.all": "Hier wird alles ignoriert.",
+
+  "date.ready": "Jetzt erntereif",
+  "date.today": "Heute",
+  "date.tomorrow": "Morgen - {{date}}",
+  "date.in-days": "In {{days}} Tagen - {{date}}",
+  "crops.needs-water": "braucht Wasser",
+  "crops.dies-first": "stirbt vor der Ernte",
+  "crops.empty": "Keine Feldfrüchte gepflanzt.",
+
+  "machines.empty": "Keine Maschinen in Betrieb.",
+
+  "items.empty-query": "Gegenstandsnamen eingeben.",
+  "items.no-results": "Kein \"{{query}}\" im Lager.",
+
+  "container.inventory": "Inventar",
+  "container.fridge": "Kühlschrank",
+  "container.shipping-bin": "Versandkiste",
+
+  "location.island": "Ingwerinsel",
+  "location.island-farm": "Ingwerinsel-Farm",
+  "location.island-farmhouse": "Ingwerinsel-Farmhaus",
+
+  "config.toggle-key": "Nachschlagemenü öffnen",
+  "config.show-harvest-icon": "Erntesymbol anzeigen",
+  "config.show-machine-icon": "Maschinensymbol anzeigen",
+  "config.show-building-bubbles": "Sprechblasen über Gebäuden anzeigen",
+  "config.bubbles": "Sprechblasen über Gebäuden",
+  "config.bubbles.barns": "Scheunen",
+  "config.bubbles.coops": "Hühnerställe",
+  "config.bubbles.sheds": "Schuppen",
+  "config.bubbles.greenhouses": "Gewächshäuser",
+  "config.bubbles.homes": "Wohnhäuser",
+  "config.bubbles.other": "Andere Gebäude"
+}

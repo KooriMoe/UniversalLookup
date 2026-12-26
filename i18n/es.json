@@ -1,0 +1,44 @@
+{
+  "tab.crops": "Cultivos",
+  "tab.machines": "Máquinas",
+  "tab.items": "Buscar objetos",
+  "view": "Mostrar ubicación",
+
+  "ignore": "Ignorar",
+  "ignore.undo": "Dejar de ignorar",
+  "ignore.show": "Mostrar ignorados ({{count}})",
+  "ignore.all": "Todo está ignorado.",
+
+  "date.ready": "Listos ahora",
+  "date.today": "Hoy",
+  "date.tomorrow": "Mañana - {{date}}",
+  "date.in-days": "En {{days}} días - {{date}}",
+  "crops.needs-water": "necesita agua",
+  "crops.dies-first": "muere antes de la cosecha",
+  "crops.empty": "No hay cultivos plantados.",
+
+  "machines.empty": "No hay máquinas en marcha.",
+
+  "items.empty-query": "Escribe el nombre de un objeto.",
+  "items.no-results": "No hay \"{{query}}\" almacenado.",
+
+  "container.inventory": "Inventario",
+  "container.fridge": "Nevera",
+  "container.shipping-bin": "Caja de envíos",
+
+  "location.island": "Isla Jengibre",
+  "location.island-farm": "Granja de Isla Jengibre",
+  "location.island-farmhouse": "Casa de Isla Jengibre",
+
+  "config.toggle-key": "Abrir menú de búsqueda",
+  "config.show-harvest-icon": "Mostrar icono de cosecha",
+  "config.show-machine-icon": "Mostrar icono de máquinas",
+  "config.show-building-bubbles": "Mostrar burbujas sobre los edificios",
+  "config.bubbles": "Burbujas de edificios",
+  "config.bubbles.barns": "Establos",
+  "config.bubbles.coops": "Gallineros",
+  "config.bubbles.sheds": "Cobertizos",
+  "config.bubbles.greenhouses": "Invernaderos",
+  "config.bubbles.homes": "Casas",
+  "config.bubbles.other": "Otros edificios"
+}

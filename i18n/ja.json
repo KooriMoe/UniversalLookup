@@ -1,0 +1,44 @@
+{
+  "tab.crops": "作物",
+  "tab.machines": "機械",
+  "tab.items": "アイテム検索",
+  "view": "場所を表示",
+
+  "ignore": "無視する",
+  "ignore.undo": "無視を解除",
+  "ignore.show": "無視中も表示 ({{count}})",
+  "ignore.all": "すべて無視中です。",
+
+  "date.ready": "収穫できます",
+  "date.today": "今日",
+  "date.tomorrow": "明日 - {{date}}",
+  "date.in-days": "{{days}}日後 - {{date}}",
+  "crops.needs-water": "水やりが必要",
+  "crops.dies-first": "収穫前に枯れます",
+  "crops.empty": "植えた作物はありません。",
+
+  "machines.empty": "稼働中の機械はありません。",
+
+  "items.empty-query": "アイテム名を入力してください。",
+  "items.no-results": "「{{query}}」は見つかりません。",
+
+  "container.inventory": "持ち物",
+  "container.fridge": "冷蔵庫",
+  "container.shipping-bin": "出荷箱",
+
+  "location.island": "ジンジャーアイランド",
+  "location.island-farm": "ジンジャーアイランドの牧場",
+  "location.island-farmhouse": "ジンジャーアイランドの家",
+
+  "config.toggle-key": "検索メニューを開く",
+  "config.show-harvest-icon": "収穫アイコンを表示",
+  "config.show-machine-icon": "機械アイコンを表示",
+  "config.show-building-bubbles": "建物の上に吹き出しを表示",
+  "config.bubbles": "建物の吹き出し",
+  "config.bubbles.barns": "家畜小屋",
+  "config.bubbles.coops": "鳥小屋",
+  "config.bubbles.sheds": "物置小屋",
+  "config.bubbles.greenhouses": "温室",
+  "config.bubbles.homes": "家",
+  "config.bubbles.other": "その他の建物"
+}

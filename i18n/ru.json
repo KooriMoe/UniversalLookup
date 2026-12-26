@@ -1,0 +1,44 @@
+{
+  "tab.crops": "Урожай",
+  "tab.machines": "Механизмы",
+  "tab.items": "Поиск предметов",
+  "view": "Показать место",
+
+  "ignore": "Игнорировать",
+  "ignore.undo": "Не игнорировать",
+  "ignore.show": "Показать игнорируемые ({{count}})",
+  "ignore.all": "Здесь всё игнорируется.",
+
+  "date.ready": "Готово к сбору",
+  "date.today": "Сегодня",
+  "date.tomorrow": "Завтра - {{date}}",
+  "date.in-days": "Через {{days}} дн. - {{date}}",
+  "crops.needs-water": "нужен полив",
+  "crops.dies-first": "погибнет до сбора",
+  "crops.empty": "Ничего не посажено.",
+
+  "machines.empty": "Нет работающих механизмов.",
+
+  "items.empty-query": "Введите название предмета.",
+  "items.no-results": "\"{{query}}\" нет в хранилищах.",
+
+  "container.inventory": "Инвентарь",
+  "container.fridge": "Холодильник",
+  "container.shipping-bin": "Ящик для отправки",
+
+  "location.island": "Имбирный остров",
+  "location.island-farm": "Ферма на Имбирном острове",
+  "location.island-farmhouse": "Дом на Имбирном острове",
+
+  "config.toggle-key": "Открыть меню поиска",
+  "config.show-harvest-icon": "Показывать значок урожая",
+  "config.show-machine-icon": "Показывать значок механизмов",
+  "config.show-building-bubbles": "Показывать значки над постройками",
+  "config.bubbles": "Значки над постройками",
+  "config.bubbles.barns": "Хлева",
+  "config.bubbles.coops": "Курятники",
+  "config.bubbles.sheds": "Сараи",
+  "config.bubbles.greenhouses": "Теплицы",
+  "config.bubbles.homes": "Дома",
+  "config.bubbles.other": "Другие постройки"
+}

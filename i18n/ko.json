@@ -1,0 +1,44 @@
+{
+  "tab.crops": "작물",
+  "tab.machines": "기계",
+  "tab.items": "아이템 검색",
+  "view": "위치 보기",
+
+  "ignore": "무시",
+  "ignore.undo": "무시 해제",
+  "ignore.show": "무시한 항목 표시 ({{count}})",
+  "ignore.all": "모두 무시 중입니다.",
+
+  "date.ready": "지금 수확 가능",
+  "date.today": "오늘",
+  "date.tomorrow": "내일 - {{date}}",
+  "date.in-days": "{{days}}일 후 - {{date}}",
+  "crops.needs-water": "물 필요",
+  "crops.dies-first": "수확 전에 죽음",
+  "crops.empty": "심은 작물이 없습니다.",
+
+  "machines.empty": "작동 중인 기계가 없습니다.",
+
+  "items.empty-query": "아이템 이름을 입력하세요.",
+  "items.no-results": "\"{{query}}\" 없음.",
+
+  "container.inventory": "소지품",
+  "container.fridge": "냉장고",
+  "container.shipping-bin": "출하 상자",
+
+  "location.island": "진저 섬",
+  "location.island-farm": "진저 섬 농장",
+  "location.island-farmhouse": "진저 섬 농가",
+
+  "config.toggle-key": "조회 메뉴 열기",
+  "config.show-harvest-icon": "수확 아이콘 표시",
+  "config.show-machine-icon": "기계 아이콘 표시",
+  "config.show-building-bubbles": "건물 위에 말풍선 표시",
+  "config.bubbles": "건물 말풍선",
+  "config.bubbles.barns": "외양간",
+  "config.bubbles.coops": "닭장",
+  "config.bubbles.sheds": "창고",
+  "config.bubbles.greenhouses": "온실",
+  "config.bubbles.homes": "집",
+  "config.bubbles.other": "기타 건물"
+}

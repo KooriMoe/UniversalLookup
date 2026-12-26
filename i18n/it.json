@@ -1,0 +1,44 @@
+{
+  "tab.crops": "Colture",
+  "tab.machines": "Macchinari",
+  "tab.items": "Cerca oggetti",
+  "view": "Mostra posizione",
+
+  "ignore": "Ignora",
+  "ignore.undo": "Non ignorare più",
+  "ignore.show": "Mostra ignorati ({{count}})",
+  "ignore.all": "Qui è tutto ignorato.",
+
+  "date.ready": "Pronte ora",
+  "date.today": "Oggi",
+  "date.tomorrow": "Domani - {{date}}",
+  "date.in-days": "Tra {{days}} giorni - {{date}}",
+  "crops.needs-water": "da innaffiare",
+  "crops.dies-first": "muore prima del raccolto",
+  "crops.empty": "Nessuna coltura piantata.",
+
+  "machines.empty": "Nessun macchinario in funzione.",
+
+  "items.empty-query": "Scrivi il nome di un oggetto.",
+  "items.no-results": "Nessun \"{{query}}\" in deposito.",
+
+  "container.inventory": "Inventario",
+  "container.fridge": "Frigorifero",
+  "container.shipping-bin": "Cassa delle spedizioni",
+
+  "location.island": "Isola Zenzero",
+  "location.island-farm": "Fattoria dell'Isola Zenzero",
+  "location.island-farmhouse": "Casa dell'Isola Zenzero",
+
+  "config.toggle-key": "Apri menu di ricerca",
+  "config.show-harvest-icon": "Mostra icona del raccolto",
+  "config.show-machine-icon": "Mostra icona dei macchinari",
+  "config.show-building-bubbles": "Mostra fumetti sopra gli edifici",
+  "config.bubbles": "Fumetti degli edifici",
+  "config.bubbles.barns": "Stalle",
+  "config.bubbles.coops": "Pollai",
+  "config.bubbles.sheds": "Capanni",
+  "config.bubbles.greenhouses": "Serre",
+  "config.bubbles.homes": "Case",
+  "config.bubbles.other": "Altri edifici"
+}

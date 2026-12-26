@@ -1,0 +1,44 @@
+{
+  "tab.crops": "Ekinler",
+  "tab.machines": "Makineler",
+  "tab.items": "Eşya arama",
+  "view": "Konumu göster",
+
+  "ignore": "Yok say",
+  "ignore.undo": "Yok saymayı bırak",
+  "ignore.show": "Yok sayılanları göster ({{count}})",
+  "ignore.all": "Buradaki her şey yok sayılıyor.",
+
+  "date.ready": "Hasada hazır",
+  "date.today": "Bugün",
+  "date.tomorrow": "Yarın - {{date}}",
+  "date.in-days": "{{days}} gün sonra - {{date}}",
+  "crops.needs-water": "sulanmalı",
+  "crops.dies-first": "hasattan önce ölecek",
+  "crops.empty": "Ekili ekin yok.",
+
+  "machines.empty": "Çalışan makine yok.",
+
+  "items.empty-query": "Bir eşya adı yaz.",
+  "items.no-results": "Depoda \"{{query}}\" yok.",
+
+  "container.inventory": "Envanter",
+  "container.fridge": "Buzdolabı",
+  "container.shipping-bin": "Nakliye kutusu",
+
+  "location.island": "Zencefil Adası",
+  "location.island-farm": "Zencefil Adası Çiftliği",
+  "location.island-farmhouse": "Zencefil Adası Çiftlik Evi",
+
+  "config.toggle-key": "Arama menüsünü aç",
+  "config.show-harvest-icon": "Hasat simgesini göster",
+  "config.show-machine-icon": "Makine simgesini göster",
+  "config.show-building-bubbles": "Binaların üstünde baloncuk göster",
+  "config.bubbles": "Bina baloncukları",
+  "config.bubbles.barns": "Ahırlar",
+  "config.bubbles.coops": "Kümesler",
+  "config.bubbles.sheds": "Kulübeler",
+  "config.bubbles.greenhouses": "Seralar",
+  "config.bubbles.homes": "Evler",
+  "config.bubbles.other": "Diğer binalar"
+}
