@@ -21,6 +21,8 @@
 
   "items.empty-query": "아이템 이름을 입력하세요.",
   "items.no-results": "\"{{query}}\" 없음.",
+  "items.history": "최근 검색",
+  "items.forget": "삭제",
 
   "container.inventory": "소지품",
   "container.fridge": "냉장고",

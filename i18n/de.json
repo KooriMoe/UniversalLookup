@@ -21,6 +21,8 @@
 
   "items.empty-query": "Gegenstandsnamen eingeben.",
   "items.no-results": "Kein \"{{query}}\" im Lager.",
+  "items.history": "Letzte Suchen",
+  "items.forget": "Entfernen",
 
   "container.inventory": "Inventar",
   "container.fridge": "Kühlschrank",

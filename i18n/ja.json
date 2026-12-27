@@ -21,6 +21,8 @@
 
   "items.empty-query": "アイテム名を入力してください。",
   "items.no-results": "「{{query}}」は見つかりません。",
+  "items.history": "最近の検索",
+  "items.forget": "削除",
 
   "container.inventory": "持ち物",
   "container.fridge": "冷蔵庫",

@@ -21,6 +21,8 @@
 
   "items.empty-query": "Saisissez un nom d'objet.",
   "items.no-results": "Aucun \"{{query}}\" en stock.",
+  "items.history": "Recherches récentes",
+  "items.forget": "Supprimer",
 
   "container.inventory": "Inventaire",
   "container.fridge": "Réfrigérateur",

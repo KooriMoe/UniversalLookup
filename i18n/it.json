@@ -21,6 +21,8 @@
 
   "items.empty-query": "Scrivi il nome di un oggetto.",
   "items.no-results": "Nessun \"{{query}}\" in deposito.",
+  "items.history": "Ricerche recenti",
+  "items.forget": "Rimuovi",
 
   "container.inventory": "Inventario",
   "container.fridge": "Frigorifero",

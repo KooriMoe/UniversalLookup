@@ -21,6 +21,8 @@
 
   "items.empty-query": "Введите название предмета.",
   "items.no-results": "\"{{query}}\" нет в хранилищах.",
+  "items.history": "Недавние запросы",
+  "items.forget": "Удалить",
 
   "container.inventory": "Инвентарь",
   "container.fridge": "Холодильник",

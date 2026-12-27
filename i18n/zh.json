@@ -21,6 +21,8 @@
 
   "items.empty-query": "输入物品名称。",
   "items.no-results": "没有找到“{{query}}”。",
+  "items.history": "最近搜索",
+  "items.forget": "移除",
 
   "container.inventory": "背包",
   "container.fridge": "冰箱",

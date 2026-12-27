@@ -21,6 +21,8 @@
 
   "items.empty-query": "Escribe el nombre de un objeto.",
   "items.no-results": "No hay \"{{query}}\" almacenado.",
+  "items.history": "Búsquedas recientes",
+  "items.forget": "Eliminar",
 
   "container.inventory": "Inventario",
   "container.fridge": "Nevera",

@@ -20,11 +20,11 @@ internal sealed class LookupMenu : IClickableMenu
 {
 
     /// <summary>One line in the scrolling list: either a section header or an entry with an icon.</summary>
-    /// <remarks>An entry can be ignored if it has an <c>IgnoreId</c>, which is the ID to pass to <see cref="IgnoreList"/>.</remarks>
-    private sealed record Row(string Text, string Detail = "", Item? Icon = null, ViewTarget? Target = null, bool IsHeader = false, bool IsWarning = false, string? IgnoreId = null, bool IsIgnored = false);
+    /// <remarks>An entry can be ignored if it has an <c>IgnoreId</c>, which is the ID to pass to <see cref="IgnoreList"/>. An entry with a <c>Query</c> is a past search, which can be clicked to run it again.</remarks>
+    private sealed record Row(string Text, string Detail = "", Item? Icon = null, ViewTarget? Target = null, bool IsHeader = false, bool IsWarning = false, string? IgnoreId = null, bool IsIgnored = false, string? Query = null);
 
-    /// <summary>The buttons at the end of an entry, from right to left.</summary>
-    private enum RowButton { View, Ignore }
+    /// <summary>The buttons at the end of an entry.</summary>
+    private enum RowButton { View, Ignore, Forget }
 
     private const int RowHeight = 64;
     private const int Padding = 32;
@@ -34,6 +34,10 @@ internal sealed class LookupMenu : IClickableMenu
     private const int RowButtonSize = 48;
     private const int FooterHeight = 48;
     private const int CheckboxSize = 36;
+    private const int ClearButtonSize = 36;
+
+    /// <summary>How long the search text must stay unchanged before it's added to the search history, so half-typed words aren't.</summary>
+    private static readonly TimeSpan HistoryDelay = TimeSpan.FromSeconds(1);
 
     /// <summary>The size of the location picture in tiles.</summary>
     private const int PreviewTilesWide = 21, PreviewTilesHigh = 13;
@@ -48,6 +52,7 @@ internal sealed class LookupMenu : IClickableMenu
     private static readonly Rectangle MagnifierSource = new(80, 0, 13, 13);
     private static readonly Rectangle ExclamationSource = new(403, 496, 5, 14);
     private static readonly Rectangle HighlightSource = new(194, 388, 16, 16);
+    private static readonly Rectangle CrossSource = new(337, 494, 12, 12);
 
     private readonly ITranslationHelper I18n;
     private readonly IMonitor Monitor;
@@ -62,8 +67,13 @@ internal sealed class LookupMenu : IClickableMenu
     private ClickableTextureComponent UpArrow = null!;
     private ClickableTextureComponent DownArrow = null!;
 
+    /// <summary>The button which empties the search box. It's only shown while there's text to clear.</summary>
+    private ClickableTextureComponent ClearButton = null!;
+
     private List<Row> CropRows = new();
     private List<Row> MachineRows = new();
+
+    /// <summary>The search results, or the search history while the search box is empty.</summary>
     private List<Row> ItemRows = new();
 
     /// <summary>The number of ignored entries in each list, whether or not they're shown.</summary>
@@ -74,9 +84,19 @@ internal sealed class LookupMenu : IClickableMenu
 
     private LookupTab CurrentTab;
     private string LastQuery = "";
+
+    /// <summary>The time left until the search text is added to the history, or zero if there's nothing to add.</summary>
+    private TimeSpan HistoryCountdown;
+
+    /// <summary>The history entry added for the text being typed, if any. It's replaced if the player goes on typing the same search.</summary>
+    private string? HistoryDraft;
+
     private int ScrollOffset;
     private int HoveredRow = -1;
     private RowButton HoveredButton;
+
+    /// <summary>The past search under the cursor, if any.</summary>
+    private string? HoveredQuery;
 
     /// <summary>The entry whose location picture is open, if any.</summary>
     private Row? Previewing;
@@ -86,6 +106,8 @@ internal sealed class LookupMenu : IClickableMenu
 
     /// <summary>Whether the search box has keyboard focus, so key presses are text rather than commands.</summary>
     public bool IsTyping => this.Previewing is null && this.CurrentTab == LookupTab.Items && this.SearchBox.Selected;
+
+    private bool CanClearSearch => this.CurrentTab == LookupTab.Items && this.SearchBox.Text.Length > 0;
 
     private List<Row> Rows => this.CurrentTab switch
     {
@@ -120,6 +142,8 @@ internal sealed class LookupMenu : IClickableMenu
         this.SearchBox = new TextBox(Game1.content.Load<Texture2D>("LooseSprites\\textBox"), null, Game1.smallFont, Game1.textColor);
 
         this.SearchBox.Selected = tab == LookupTab.Items;
+        this.SearchBox.OnEnterPressed += _ => this.RecordSearch();
+        this.ItemRows = this.BuildHistoryRows();
 
         this.UpdateLayout();
     }
@@ -153,11 +177,28 @@ internal sealed class LookupMenu : IClickableMenu
             this.Scroll(1);
         else if (this.IgnoredCount > 0 && this.GetCheckboxBounds().Contains(x, y))
             this.ToggleShowIgnored();
+        else if (this.CanClearSearch && this.ClearButton.containsPoint(x, y))
+        {
+            this.RecordSearch();
+            this.SetSearch("");
+            this.performHoverAction(x, y);
+        }
         else if (this.GetRowAt(x, y, RowButton.View) is Row viewRow)
             this.OpenPreview(viewRow);
         else if (this.GetRowAt(x, y, RowButton.Ignore) is Row ignoreRow)
         {
             this.ToggleIgnored(ignoreRow);
+            this.performHoverAction(x, y);
+        }
+        else if (this.GetRowAt(x, y, RowButton.Forget) is Row forgetRow)
+        {
+            this.ForgetSearch(forgetRow);
+            this.performHoverAction(x, y);
+        }
+        else if (this.GetQueryAt(x, y) is string query)
+        {
+            this.SetSearch(query);
+            this.RecordSearch();
             this.performHoverAction(x, y);
         }
     }
@@ -223,12 +264,15 @@ internal sealed class LookupMenu : IClickableMenu
     public override void performHoverAction(int x, int y)
     {
         this.HoveredRow = -1;
+        this.HoveredQuery = null;
         if (this.Previewing is not null)
             return;
 
         base.performHoverAction(x, y);
         this.UpArrow.tryHover(x, y);
         this.DownArrow.tryHover(x, y);
+        this.ClearButton.tryHover(x, y);
+        this.HoveredQuery = this.GetQueryAt(x, y);
 
         foreach (RowButton button in Enum.GetValues<RowButton>())
         {
@@ -247,12 +291,17 @@ internal sealed class LookupMenu : IClickableMenu
     {
         base.update(time);
 
-        if (this.CurrentTab == LookupTab.Items && this.SearchBox.Text != this.LastQuery)
+        if (this.CurrentTab != LookupTab.Items)
+            return;
+
+        if (this.SearchBox.Text != this.LastQuery)
+            this.RunSearch();
+        else if (this.HistoryCountdown > TimeSpan.Zero)
         {
-            this.StoredStacks ??= ItemScanner.Scan(this.I18n);
-            this.LastQuery = this.SearchBox.Text;
-            this.ItemRows = this.BuildItemRows(ItemScanner.Search(this.StoredStacks, this.LastQuery));
-            this.ScrollOffset = 0;
+            if (this.HistoryCountdown <= time.ElapsedGameTime)
+                this.RecordSearch();
+            else
+                this.HistoryCountdown -= time.ElapsedGameTime;
         }
     }
 
@@ -263,6 +312,7 @@ internal sealed class LookupMenu : IClickableMenu
 
     protected override void cleanupBeforeExit()
     {
+        this.RecordSearch();
         this.ReleaseResources();
         base.cleanupBeforeExit();
     }
@@ -281,6 +331,68 @@ internal sealed class LookupMenu : IClickableMenu
         this.Previewing = null;
         this.Preview?.Dispose();
         this.Preview = null;
+    }
+
+    /*********
+    ** Searching
+    *********/
+    /// <summary>Replace the text in the search box and show what it finds.</summary>
+    private void SetSearch(string query)
+    {
+        this.SearchBox.Text = query;
+        this.RunSearch();
+        Game1.playSound("smallSelect");
+    }
+
+    /// <summary>List what the search box's text finds, or the search history if it's empty.</summary>
+    private void RunSearch()
+    {
+        this.LastQuery = this.SearchBox.Text;
+        this.ScrollOffset = 0;
+
+        if (string.IsNullOrWhiteSpace(this.LastQuery))
+        {
+            this.HistoryCountdown = TimeSpan.Zero;
+            this.HistoryDraft = null;
+            this.ItemRows = this.BuildHistoryRows();
+            return;
+        }
+
+        this.HistoryCountdown = HistoryDelay;
+        this.StoredStacks ??= ItemScanner.Scan(this.I18n);
+        this.ItemRows = this.BuildItemRows(ItemScanner.Search(this.StoredStacks, this.LastQuery));
+    }
+
+    /// <summary>Add the current search to the history, unless that was already done since the text last changed.</summary>
+    private void RecordSearch()
+    {
+        // the text may have changed since the last update
+        if (this.SearchBox.Text != this.LastQuery)
+            this.RunSearch();
+
+        if (this.HistoryCountdown <= TimeSpan.Zero)
+            return;
+        this.HistoryCountdown = TimeSpan.Zero;
+
+        // pausing in the middle of a word shouldn't leave the first half in the history,
+        // but a search that was there before is kept (like "gold" when searching "gold bar")
+        string query = this.LastQuery.Trim();
+        string? unfinished = this.HistoryDraft is not null && query.StartsWith(this.HistoryDraft, StringComparison.CurrentCultureIgnoreCase)
+            ? this.HistoryDraft
+            : null;
+        this.HistoryDraft = SearchHistory.Add(query, unfinished) ? query : null;
+    }
+
+    /// <summary>Remove a past search from the history.</summary>
+    private void ForgetSearch(Row row)
+    {
+        if (row.Query is null)
+            return;
+
+        SearchHistory.Remove(row.Query);
+        this.ItemRows = this.BuildHistoryRows();
+        this.ScrollOffset = Math.Min(this.ScrollOffset, this.MaxScroll);
+        Game1.playSound("drumkit6");
     }
 
     /*********
@@ -349,6 +461,9 @@ internal sealed class LookupMenu : IClickableMenu
             return;
         }
 
+        if (this.CurrentTab == LookupTab.Items)
+            this.RecordSearch();
+
         this.Previewing = row;
         this.SearchBox.Selected = false;
         Game1.playSound("bigSelect");
@@ -388,6 +503,8 @@ internal sealed class LookupMenu : IClickableMenu
 
         if (this.CurrentTab == LookupTab.Items)
             this.SearchBox.Draw(b);
+        if (this.CanClearSearch)
+            this.ClearButton.draw(b);
 
         this.DrawRows(b);
         if (this.IgnoredCount > 0)
@@ -404,9 +521,12 @@ internal sealed class LookupMenu : IClickableMenu
             this.DrawPreview(b, this.Previewing, this.Preview);
         else if (this.HoveredRow >= 0 && this.HoveredRow < this.Rows.Count)
         {
-            string hoverKey = this.HoveredButton == RowButton.View ? "view"
-                : this.Rows[this.HoveredRow].IsIgnored ? "ignore.undo"
-                : "ignore";
+            string hoverKey = this.HoveredButton switch
+            {
+                RowButton.View => "view",
+                RowButton.Forget => "items.forget",
+                _ => this.Rows[this.HoveredRow].IsIgnored ? "ignore.undo" : "ignore"
+            };
             drawHoverText(b, this.I18n.Get(hoverKey), Game1.smallFont);
         }
 
@@ -435,6 +555,17 @@ internal sealed class LookupMenu : IClickableMenu
             if (row.IsHeader)
             {
                 Utility.drawTextWithShadow(b, row.Text, Game1.dialogueFont, new Vector2(left + 8, y + 12), Game1.textColor);
+                continue;
+            }
+
+            if (row.Query is not null)
+            {
+                if (row.Query == this.HoveredQuery)
+                    b.Draw(Game1.staminaRect, new Rectangle(left, y, this.ListWidth, RowHeight), Color.White * 0.25f);
+
+                float queryX = left + 24;
+                DrawFittedText(b, row.Text, queryX, y, this.GetButtonBounds(i - this.ScrollOffset, RowButton.Forget).X - 8 - queryX, Game1.textColor, 1f);
+                this.DrawRowButton(b, i, RowButton.Forget, CrossSource, 1f);
                 continue;
             }
 
@@ -584,7 +715,11 @@ internal sealed class LookupMenu : IClickableMenu
 
         this.SearchBox.X = this.xPositionOnScreen + Padding;
         this.SearchBox.Y = this.yPositionOnScreen + Padding;
-        this.SearchBox.Width = this.width - Padding * 2;
+        this.SearchBox.Width = this.width - Padding * 2 - ClearButtonSize - 24;
+        this.ClearButton = new ClickableTextureComponent(
+            new Rectangle(this.SearchBox.X + this.SearchBox.Width + 12, this.SearchBox.Y + (SearchBoxHeight - ClearButtonSize) / 2, ClearButtonSize, ClearButtonSize),
+            Game1.mouseCursors, CrossSource, 3f
+        );
 
         int arrowX = this.xPositionOnScreen + this.width - Padding - ArrowSize + 4;
         this.UpArrow = new ClickableTextureComponent(new Rectangle(arrowX, this.ListTop, 44, ArrowSize), Game1.mouseCursors, UpArrowSource, 4f);
@@ -597,6 +732,9 @@ internal sealed class LookupMenu : IClickableMenu
     {
         if (tab == this.CurrentTab)
             return;
+
+        if (this.CurrentTab == LookupTab.Items)
+            this.RecordSearch();
 
         this.CurrentTab = tab;
         this.ScrollOffset = 0;
@@ -631,8 +769,11 @@ internal sealed class LookupMenu : IClickableMenu
     /// <param name="button">The button to get.</param>
     private Rectangle GetButtonBounds(int visibleIndex, RowButton button)
     {
+        // the ignore button goes left of the view button; any other button is at the end of the row
+        int slot = button == RowButton.Ignore ? 2 : 1;
+
         return new Rectangle(
-            this.ListLeft + this.ListWidth - RowButtonSize * ((int)button + 1) - 8,
+            this.ListLeft + this.ListWidth - RowButtonSize * slot - 8,
             this.ListTop + visibleIndex * RowHeight + (RowHeight - RowButtonSize) / 2,
             RowButtonSize,
             RowButtonSize
@@ -647,12 +788,30 @@ internal sealed class LookupMenu : IClickableMenu
 
         for (int i = this.ScrollOffset; i < last; i++)
         {
-            bool hasButton = button == RowButton.View ? rows[i].Target is not null : rows[i].IgnoreId is not null;
+            bool hasButton = button switch
+            {
+                RowButton.View => rows[i].Target is not null,
+                RowButton.Ignore => rows[i].IgnoreId is not null,
+                _ => rows[i].Query is not null
+            };
             if (hasButton && this.GetButtonBounds(i - this.ScrollOffset, button).Contains(x, y))
                 return rows[i];
         }
 
         return null;
+    }
+
+    /// <summary>Get the past search whose row is under the cursor, if any.</summary>
+    private string? GetQueryAt(int x, int y)
+    {
+        if (x < this.ListLeft || x >= this.ListLeft + this.ListWidth || y < this.ListTop)
+            return null;
+
+        int visibleIndex = (y - this.ListTop) / RowHeight;
+        int index = this.ScrollOffset + visibleIndex;
+        return visibleIndex < this.VisibleRows && index < this.Rows.Count
+            ? this.Rows[index].Query
+            : null;
     }
 
     /*********
@@ -732,6 +891,21 @@ internal sealed class LookupMenu : IClickableMenu
             1 => this.I18n.Get("date.tomorrow", new { date }),
             _ => this.I18n.Get("date.in-days", new { days, date })
         };
+    }
+
+    /// <summary>Turn the search history into list rows under a header, or an empty list if there's no history.</summary>
+    private List<Row> BuildHistoryRows()
+    {
+        var rows = new List<Row>();
+
+        foreach (string query in SearchHistory.Load())
+        {
+            if (rows.Count == 0)
+                rows.Add(new Row(this.I18n.Get("items.history"), IsHeader: true));
+            rows.Add(new Row(query, Query: query));
+        }
+
+        return rows;
     }
 
     /// <summary>Turn the search results into list rows.</summary>

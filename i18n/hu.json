@@ -21,6 +21,8 @@
 
   "items.empty-query": "Írd be egy tárgy nevét.",
   "items.no-results": "Nincs \"{{query}}\" a tárolókban.",
+  "items.history": "Legutóbbi keresések",
+  "items.forget": "Eltávolítás",
 
   "container.inventory": "Hátizsák",
   "container.fridge": "Hűtő",

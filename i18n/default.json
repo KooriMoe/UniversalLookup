@@ -21,6 +21,8 @@
 
   "items.empty-query": "Type an item name.",
   "items.no-results": "No \"{{query}}\" in storage.",
+  "items.history": "Recent searches",
+  "items.forget": "Remove",
 
   "container.inventory": "Inventory",
   "container.fridge": "Fridge",

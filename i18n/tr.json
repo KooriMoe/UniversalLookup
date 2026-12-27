@@ -21,6 +21,8 @@
 
   "items.empty-query": "Bir eşya adı yaz.",
   "items.no-results": "Depoda \"{{query}}\" yok.",
+  "items.history": "Son aramalar",
+  "items.forget": "Kaldır",
 
   "container.inventory": "Envanter",
   "container.fridge": "Buzdolabı",

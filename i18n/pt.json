@@ -21,6 +21,8 @@
 
   "items.empty-query": "Digite o nome de um item.",
   "items.no-results": "Nenhum \"{{query}}\" guardado.",
+  "items.history": "Buscas recentes",
+  "items.forget": "Remover",
 
   "container.inventory": "Inventário",
   "container.fridge": "Geladeira",
