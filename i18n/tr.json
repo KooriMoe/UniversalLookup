@@ -28,6 +28,8 @@
   "container.fridge": "Buzdolabı",
   "container.shipping-bin": "Nakliye kutusu",
 
+  "location.cellar": "Mahzen",
+  "location.farm-cave": "Çiftlik Mağarası",
   "location.island": "Zencefil Adası",
   "location.island-farm": "Zencefil Adası Çiftliği",
   "location.island-farmhouse": "Zencefil Adası Çiftlik Evi",

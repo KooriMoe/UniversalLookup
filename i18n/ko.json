@@ -28,6 +28,8 @@
   "container.fridge": "냉장고",
   "container.shipping-bin": "출하 상자",
 
+  "location.cellar": "지하실",
+  "location.farm-cave": "농장 동굴",
   "location.island": "진저 섬",
   "location.island-farm": "진저 섬 농장",
   "location.island-farmhouse": "진저 섬 농가",

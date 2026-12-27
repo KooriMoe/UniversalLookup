@@ -28,6 +28,8 @@
   "container.fridge": "Frigorifero",
   "container.shipping-bin": "Cassa delle spedizioni",
 
+  "location.cellar": "Cantina",
+  "location.farm-cave": "Grotta della fattoria",
   "location.island": "Isola Zenzero",
   "location.island-farm": "Fattoria dell'Isola Zenzero",
   "location.island-farmhouse": "Casa dell'Isola Zenzero",

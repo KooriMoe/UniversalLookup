@@ -28,6 +28,8 @@
   "container.fridge": "Hűtő",
   "container.shipping-bin": "Szállítóláda",
 
+  "location.cellar": "Pince",
+  "location.farm-cave": "Farmbarlang",
   "location.island": "Gyömbér-sziget",
   "location.island-farm": "Gyömbér-szigeti farm",
   "location.island-farmhouse": "Gyömbér-szigeti farmház",

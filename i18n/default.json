@@ -28,6 +28,8 @@
   "container.fridge": "Fridge",
   "container.shipping-bin": "Shipping Bin",
 
+  "location.cellar": "Cellar",
+  "location.farm-cave": "Farm Cave",
   "location.island": "Ginger Island",
   "location.island-farm": "Ginger Island Farm",
   "location.island-farmhouse": "Ginger Island Farmhouse",

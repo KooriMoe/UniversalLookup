@@ -1,5 +1,6 @@
 using StardewModdingAPI;
 using StardewValley;
+using StardewValley.Locations;
 
 namespace UniversalLookup.Framework;
 
@@ -21,6 +22,8 @@ internal static class LocationNames
         {
             "IslandWest" => I18n.Get("location.island-farm"),
             "IslandFarmHouse" => I18n.Get("location.island-farmhouse"),
+            "FarmCave" => I18n.Get("location.farm-cave"),
+            _ when location is Cellar => I18n.Get("location.cellar"), // each cabin has its own, like "Cellar2"
             _ when name.StartsWith("Island") => I18n.Get("location.island"),
             _ => name
         };

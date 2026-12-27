@@ -28,6 +28,8 @@
   "container.fridge": "Réfrigérateur",
   "container.shipping-bin": "Bac d'expédition",
 
+  "location.cellar": "Cave",
+  "location.farm-cave": "Grotte de la ferme",
   "location.island": "Île Gingembre",
   "location.island-farm": "Ferme de l'Île Gingembre",
   "location.island-farmhouse": "Maison de l'Île Gingembre",

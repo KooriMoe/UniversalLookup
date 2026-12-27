@@ -28,6 +28,8 @@
   "container.fridge": "Kühlschrank",
   "container.shipping-bin": "Versandkiste",
 
+  "location.cellar": "Keller",
+  "location.farm-cave": "Farmhöhle",
   "location.island": "Ingwerinsel",
   "location.island-farm": "Ingwerinsel-Farm",
   "location.island-farmhouse": "Ingwerinsel-Farmhaus",

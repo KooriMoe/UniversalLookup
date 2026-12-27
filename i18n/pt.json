@@ -28,6 +28,8 @@
   "container.fridge": "Geladeira",
   "container.shipping-bin": "Caixa de remessa",
 
+  "location.cellar": "Porão",
+  "location.farm-cave": "Caverna da fazenda",
   "location.island": "Ilha Gengibre",
   "location.island-farm": "Fazenda da Ilha Gengibre",
   "location.island-farmhouse": "Casa da Ilha Gengibre",

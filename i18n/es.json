@@ -28,6 +28,8 @@
   "container.fridge": "Nevera",
   "container.shipping-bin": "Caja de envíos",
 
+  "location.cellar": "Sótano",
+  "location.farm-cave": "Cueva de la granja",
   "location.island": "Isla Jengibre",
   "location.island-farm": "Granja de Isla Jengibre",
   "location.island-farmhouse": "Casa de Isla Jengibre",

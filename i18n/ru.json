@@ -28,6 +28,8 @@
   "container.fridge": "Холодильник",
   "container.shipping-bin": "Ящик для отправки",
 
+  "location.cellar": "Погреб",
+  "location.farm-cave": "Пещера на ферме",
   "location.island": "Имбирный остров",
   "location.island-farm": "Ферма на Имбирном острове",
   "location.island-farmhouse": "Дом на Имбирном острове",
